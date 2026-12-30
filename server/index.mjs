@@ -1,7 +1,7 @@
 // Local bridge between the extension and an Ollama model. Listens on this computer only.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { buildRequest, readReply } from './prompt.mjs';
+import { answerDirectly, buildRequest, readReply } from './prompt.mjs';
 
 const PORT = Number(process.env.WEB2CHAT_PORT ?? 8787);
 const MODEL = process.env.WEB2CHAT_MODEL ?? 'qwen3.5:4b';
@@ -40,6 +40,8 @@ async function prepare() {
 
 async function chat(body, signal) {
   if (state !== 'ready') throw new Error(state === 'loading' ? 'The model is still loading.' : reason);
+  const direct = answerDirectly(body);
+  if (direct) return direct;
   const request = buildRequest(body);
   const data = await ollama('/api/chat', { model: MODEL, stream: false, think: false, keep_alive: '60m', options, ...request }, signal);
   return readReply(body, data.message.content);
