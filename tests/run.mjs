@@ -78,6 +78,7 @@ await report({
     for (const gone of ['SIDEBOX', 'FOOTER TEXT', '[1]']) assert.ok(!text.includes(gone), `${gone} is still there`);
     const bad = await page.$eval('web2chat-layer', (h) => h.shadowRoot.querySelectorAll('.scroller script,.scroller [onerror],.scroller [onclick]').length);
     assert.equal(bad, 0);
+    await layer.press(page, 'Jump to a section'); // folded away while the chat is open at this width
     await layer.press(page, 'The Sun');
     const top = await page.$eval('web2chat-layer', (h) => h.shadowRoot.querySelector('[data-section="The Sun"]').getBoundingClientRect().top);
     assert.ok(top > 0 && top < 850, `section at ${top}`);

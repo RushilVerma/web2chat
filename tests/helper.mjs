@@ -72,6 +72,18 @@ export const layer = {
     for (let n = r; n; n = n.parentElement.closest('.row')) names.unshift(n.querySelector('.row-title').textContent);
     return names.join(' > ');
   })),
+  /** Sends a chat message and waits for the answer. Returns every line in the conversation. */
+  async talk(page, text, timeout = 15000) {
+    const root = (fn, arg) => page.evaluate(fn, arg);
+    await page.waitForFunction(() => !document.querySelector('web2chat-layer').shadowRoot.querySelector('.chat [type=submit]').disabled, { timeout, polling: 100 });
+    if (!(await root(() => document.querySelector('web2chat-layer').hasAttribute('data-chat')))) await layer.press(page, 'Chat');
+    const box = await page.evaluateHandle(() => document.querySelector('web2chat-layer').shadowRoot.querySelector('.chat textarea'));
+    await box.asElement().type(text);
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('web2chat-layer').shadowRoot.querySelector('.log').hasAttribute('data-working'), { timeout, polling: 100 });
+    return layer.log(page);
+  },
+  log: (page) => page.$eval('web2chat-layer', (h) => [...h.shadowRoot.querySelectorAll('.log > *')].map((e) => `${e.className}: ${e.innerText}`)),
   async press(page, text) {
     const handle = await page.evaluateHandle((t) => {
       const all = [...document.querySelector('web2chat-layer').shadowRoot.querySelectorAll('button,label.tick,summary,.contents a')];
@@ -99,7 +111,7 @@ export const layer = {
 };
 
 /** Runs named checks, each in its own browser because only the front tab draws. Three at a time. */
-export async function report(tests, limitMs = 40000) {
+export async function report(tests, limitMs = 40000, workers = 3) {
   const queue = Object.entries(tests);
   let failed = 0;
   const worker = async (n) => {
@@ -126,7 +138,7 @@ export async function report(tests, limitMs = 40000) {
       console.log(error ? `FAIL  ${name} (${time})\n      ${String(error.stack).split('\n').slice(0, 12).join('\n      ')}` : `ok    ${name} (${time})`);
     }
   };
-  await Promise.all([1, 2, 3].map(worker));
+  await Promise.all(Array.from({ length: workers }, (_, i) => worker(i + 1)));
   console.log(failed ? `\n${failed} failed` : '\nall passed');
   process.exitCode = failed ? 1 : 0;
 }

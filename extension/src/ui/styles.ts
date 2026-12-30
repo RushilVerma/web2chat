@@ -16,9 +16,33 @@ export const css = `
 }
 *, *::before, *::after { box-sizing: border-box; }
 .shell { height: 100%; display: flex; flex-direction: column; background: var(--bg); }
-.scroller { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.panes { flex: 1; min-height: 0; display: flex; }
+.scroller { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
 .site { color: var(--soft); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-toggle { margin-left: auto; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 9px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chat-toggle[aria-pressed=true] { background: var(--tint); border-color: var(--accent); }
+.chat { display: none; flex: 0 0 360px; min-width: 0; flex-direction: column; background: var(--card); border-left: 1px solid var(--line); }
+:host([data-chat]) .chat { display: flex; }
+.log { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.log > * { flex: none; }
+.log p { margin: 0; overflow-wrap: anywhere; }
+.intro { color: var(--soft); font-size: 15px; }
+.bubble { max-width: 88%; padding: 10px 14px; border-radius: 12px; font-size: 15px; }
+.bubble.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 3px; }
+.bubble.bot { align-self: flex-start; background: var(--tint); border-bottom-left-radius: 3px; }
+.source { margin-top: 8px; padding: 6px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.did { padding-left: 22px; position: relative; color: var(--soft); font-size: 14px; }
+.did::before { content: "\\2713"; position: absolute; left: 4px; color: var(--accent); }
+.did.failed { color: var(--warn); }
+.did.failed::before { content: "!"; color: var(--warn); font-weight: 700; }
+.log[data-working]::after { content: "Working on it\\2026"; color: var(--soft); font-size: 14px; }
+.chat-note { margin: 0; padding: 10px 16px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.chat-note:empty { display: none; }
+.chat form { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.chat textarea { display: block; width: 100%; resize: none; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.chat form .actions { margin: 10px 0 0; }
+[hidden] { display: none !important; }
 .switch { display: flex; flex: none; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
 .switch button { border: 0; border-radius: 6px; padding: 6px 12px; background: none; color: var(--soft); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .switch button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
@@ -30,7 +54,7 @@ export const css = `
 /* Original view: only the switch stays, in a corner. */
 :host([data-view=original]) { inset: auto 16px 16px auto; max-width: min(340px, calc(100vw - 32px)); }
 :host([data-view=original]) .shell { height: auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgb(0 0 0 / .22); }
-:host([data-view=original]) .scroller, :host([data-view=original]) .site { display: none; }
+:host([data-view=original]) .panes, :host([data-view=original]) .chat-toggle, :host([data-view=original]) .site { display: none; }
 :host([data-view=original]) .bar { padding: 5px; border: 0; justify-content: flex-end; }
 
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -113,7 +137,14 @@ th, td { padding: 7px 10px; border: 1px solid var(--line); text-align: left; ver
   .contents.narrow { display: block; }
   article h1 { font-size: 28px; }
 }
+@media (max-width: 1240px) { :host([data-chat]) .article { display: block; max-width: 720px; margin: 0 auto; } :host([data-chat]) .contents.wide { display: none; } :host([data-chat]) .contents.narrow { display: block; } }
+@media (max-width: 999px) {
+  .chat { flex: 1; border-left: 0; }
+  :host([data-chat]) .scroller { display: none; }
+}
 @media (max-width: 480px) {
+  .site { display: none; }
+  .chat-toggle { margin-left: 0; }
   .form { padding: 24px 16px 48px; }
   h1 { font-size: 24px; }
   .row-body { padding: 4px 8px 10px; }

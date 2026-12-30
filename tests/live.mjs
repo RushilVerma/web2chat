@@ -41,7 +41,7 @@ const article = (name) => async (page, click) => {
   assert.deepEqual(ours.slice(1), theirs.filter((t) => ours.includes(t)), 'order differs');
   assert.ok(theirs.filter((t) => !ours.includes(t)).every((t) => /^(References|Notes|Further reading|External links)$/.test(t)));
   assert.ok((await layer.overflow(page)) <= 0, 'sideways scrolling');
-  if (name.endsWith('phone')) await layer.press(page, 'Jump to a section');
+  await layer.press(page, 'Jump to a section');
   await layer.press(page, 'Food recall');
   const top = await page.$eval('web2chat-layer', (h) => h.shadowRoot.querySelector('[data-section="Food recall"]').getBoundingClientRect().top);
   assert.ok(top > 0 && top < 400, `section at ${top}`);

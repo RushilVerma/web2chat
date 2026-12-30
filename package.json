@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
     "chat": "node --env-file-if-exists=.env server/index.mjs",
-    "test": "npm run build && node --test tests/server.mjs && node tests/run.mjs",
+    "test": "npm run build && node --test tests/server.mjs && node tests/run.mjs && node tests/chat.mjs",
     "test:live": "npm run build && node tests/live.mjs"
   },
   "devDependencies": {

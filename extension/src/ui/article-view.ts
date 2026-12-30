@@ -48,7 +48,7 @@ export function articleView(model: ArticleModel): HTMLElement {
 
   const body = model.sections.map((s, i) => {
     const heading = i === 0 && s.title === 'Introduction' ? null : h(s.level <= 2 ? 'h2' : 'h3', {}, s.title);
-    const section = h('section', { tabIndex: -1, 'data-section': s.title }, heading);
+    const section = h('section', { tabIndex: -1, 'data-section': s.title, 'data-id': s.id }, heading);
     for (const block of sectionBlocks.get(s.id) ?? []) {
       const made = copy(block) ?? '';
       if (block.getAttribute('role') === 'note') section.append(h('p', { className: 'hint' }, clean((block as HTMLElement).innerText)));
