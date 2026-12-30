@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><title>Contact</title></head><body><main><h1>Contact form</h1>
+<form onsubmit="event.preventDefault();window.sent=(window.sent||0)+1">
+<label for="n">Full name</label><input id="n" name="n">
+<label>PIN code <input name="pincode" value="411001"></label>
+<label>Password <input type="password" name="p" value="hunter2-secret"></label>
+Enter OTP <input name="x1" value="998877">
+<p>Aadhaar number</p><input name="a" value="1234-5678">
+<label>Photo <input type="file" name="f"></label>
+<input name="zz9">
+<label>Limited <input name="lim" oninput="this.value=this.value.slice(0,3)"></label>
+<label><input type="checkbox" name="news"> Send me news</label>
+<fieldset><legend>Size</legend><label><input type="radio" name="s" checked> Small</label><label><input type="radio" name="s"> Large</label></fieldset>
+<button>Send</button></form><h2>Help</h2><p>This help text is long enough to look like a notice, but it belongs at the bottom of the page.</p></main></body></html>

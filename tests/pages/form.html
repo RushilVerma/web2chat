@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><title>Permit portal</title>
+<style>.accordion{background:teal;color:#fff}.bx{display:none}.bx.on{display:block}html{font-size:62.5%}</style></head><body>
+<app-header-template><div><button class="buttonxx">Login Businesses</button><a href="/about">About us</a></div></app-header-template>
+<div id="content">
+ <div style="background:bisque"><p>Select the state for the permit. <select id="st"><option>Select State</option><option value="A">Alpha</option><option value="B">Beta</option></select><br>
+ <strong style="color:red">Note: Each location will be issued a separate permit, except transporters, who get one for all vehicles.</strong><br>
+ <strong style="color:blue">A premise shall have only one permit, on which any number of kinds of business can be listed.</strong></p></div>
+ <div id="late"></div>
+</div>
+<div class="footer"><h4>DOCUMENTS</h4><a href="/docs.pdf">Document list</a></div>
+<script>
+// Copies the awkward patterns found on FoSCoS: late content, fake buttons, unlabelled inputs.
+const late=document.getElementById('late');
+st.addEventListener('change',()=>setTimeout(()=>{late.innerHTML=`<h3>Select Kind of Business</h3>
+ ${['Maker','Food Services','Head Office'].map((g,i)=>`<div class="g"><div class="bar"><button type="button" class="tab" data-g="${i}">${g} (0)</button></div><div class="bx" id="p${i}"><p>About ${g}, a short description.</p>
+ ${['Restaurants','Hotel'].map((k,j)=>`<div><div class="accordion" data-k="${i}${j}"><span> ${k} </span><i class="fa">&#xf055;</i></div><div class="bx" id="k${i}${j}"><table><tr><td>
+ ${['Over 50 Cr','Up to 50 Cr','Up to 1.5 Cr'].map(t=>`<div><input type="radio" name="${i}${j}"><span>${t}</span></div>`).join('')}</td></tr></table><div><input type="button" class="btn" value="Clear this one"></div></div></div>`).join('')}</div></div>`).join('')}
+ <div><input type="button" class="btn" value="Clear everything"></div><button type="button" id="go">Proceed</button><button type="button" id="no">Cancel</button>`},120));
+window.proceeded=0;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-g]'),a=e.target.closest('[data-k]');
+ if(t)document.getElementById('p'+t.dataset.g).classList.toggle('on');
+ if(a)setTimeout(()=>document.getElementById('k'+a.dataset.k).classList.toggle('on'),80);
+ if(e.target.id==='go')window.proceeded++;
+ if(e.target.type==='radio'){const g=e.target.name[0],b=document.querySelector('[data-g="'+g+'"]');b.textContent=b.textContent.replace(/\d+/,document.querySelectorAll('#p'+g+' input:checked').length)}});
+</script></body></html>
