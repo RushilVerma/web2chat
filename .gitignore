@@ -1,0 +1,6 @@
+node_modules/
+extension/dist/
+tests/output/
+.profile/
+# Points at a cache folder on one PC
+.npmrc
