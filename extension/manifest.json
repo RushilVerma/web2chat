@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "web2chat",
+  "version": "0.1.0",
+  "description": "Gives clumsy web pages a clean interface you can switch off at any time.",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting"],
+  "background": { "service_worker": "dist/background.js" },
+  "action": { "default_title": "Optimise this page" }
+}
