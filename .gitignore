@@ -4,3 +4,6 @@ tests/output/
 .profile/
 # Points at a cache folder on one PC
 .npmrc
+
+# Local settings for the chat server
+.env

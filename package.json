@@ -6,7 +6,8 @@
   "description": "Browser extension that gives clumsy web pages a clean, switchable interface.",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
-    "test": "npm run build && node tests/run.mjs",
+    "chat": "node --env-file-if-exists=.env server/index.mjs",
+    "test": "npm run build && node --test tests/server.mjs && node tests/run.mjs",
     "test:live": "npm run build && node tests/live.mjs"
   },
   "devDependencies": {
